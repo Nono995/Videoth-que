@@ -1,0 +1,280 @@
+{
+	"info": {
+		"name": "Videotheque API",
+		"description": "API pour la gestion d'une vidéothèque (Films, Acteurs, Catégories)",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Acteurs",
+			"item": [
+				{
+					"name": "Lister tous les acteurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/actors",
+							"host": ["{{base_url}}"],
+							"path": ["api", "actors"]
+						}
+					}
+				},
+				{
+					"name": "Rechercher des acteurs",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/actors?search=leo",
+							"host": ["{{base_url}}"],
+							"path": ["api", "actors"],
+							"query": [
+								{
+									"key": "search",
+									"value": "leo"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Récupérer un acteur par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/actors/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "actors", "1"]
+						}
+					}
+				},
+				{
+					"name": "Créer un acteur",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Brad Pitt\",\n    \"bio\": \"Acteur américain né le 18 décembre 1963.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/actors",
+							"host": ["{{base_url}}"],
+							"path": ["api", "actors"]
+						}
+					}
+				},
+				{
+					"name": "Modifier un acteur",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 1,\n    \"name\": \"Leonardo DiCaprio\",\n    \"bio\": \"Acteur oscarisé.\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/actors/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "actors", "1"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer un acteur",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/actors/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "actors", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Films",
+			"item": [
+				{
+					"name": "Lister tous les films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/films",
+							"host": ["{{base_url}}"],
+							"path": ["api", "films"]
+						}
+					}
+				},
+				{
+					"name": "Rechercher des films",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/films?search=Matrix",
+							"host": ["{{base_url}}"],
+							"path": ["api", "films"],
+							"query": [
+								{
+									"key": "search",
+									"value": "Matrix"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Récupérer un film par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/films/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "films", "1"]
+						}
+					}
+				},
+				{
+					"name": "Créer un film",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Inception\",\n    \"releaseYear\": 2010,\n    \"description\": \"Un film de Christopher Nolan.\",\n    \"releaseDate\": \"2010-07-21\",\n    \"duration\": 148,\n    \"category\": {\n        \"id\": 3\n    }\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/films",
+							"host": ["{{base_url}}"],
+							"path": ["api", "films"]
+						}
+					}
+				},
+				{
+					"name": "Modifier un film",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\": 1,\n    \"title\": \"Titanic (Version Longue)\",\n    \"releaseYear\": 1997,\n    \"duration\": 200\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/films/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "films", "1"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer un film",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/films/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "films", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Catégories",
+			"item": [
+				{
+					"name": "Lister toutes les catégories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						}
+					}
+				},
+				{
+					"name": "Récupérer une catégorie par ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", "1"]
+						}
+					}
+				},
+				{
+					"name": "Créer une catégorie",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Horreur\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/categories",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories"]
+						}
+					}
+				},
+				{
+					"name": "Supprimer une catégorie",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/categories/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "categories", "1"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
